@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alles Gute zum Jahrestag ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ffd9e8 0%, #fff1f7 45%, #ffe6ef 100%);
+      overflow-x: hidden;
+      color: #8b2456;
+      position: relative;
+    }
+
+    .background-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating {
+      position: absolute;
+      opacity: 0.24;
+      animation: floatUp linear infinite;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) scale(0.9) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.24;
+      }
+      90% {
+        opacity: 0.24;
+      }
+      100% {
+        transform: translateY(-140px) scale(1.15) rotate(10deg);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      padding: 24px 20px 50px;
+    }
+
+    .side-video {
+      width: 320px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .side-video video {
+      width: 100%;
+      height: 700px;
+      object-fit: cover;
+      border-radius: 28px;
+      border: 4px solid #ff9fc2;
+      background: white;
+      box-shadow: 0 12px 30px rgba(214, 51, 132, 0.18);
+    }
+
+    .center-box {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 3px solid #ffb9d3;
+      border-radius: 32px;
+      padding: 34px 28px 26px;
+      box-shadow: 0 15px 35px rgba(214, 51, 132, 0.16);
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    .top-deco {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #d63384;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #b13369;
+      margin-bottom: 16px;
+    }
+
+    .countdown-box {
+      background: rgba(255, 240, 247, 0.85);
+      border: 2px dashed #ffb7d1;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 0 auto 20px;
+      max-width: 420px;
+    }
+
+    .countdown-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #c12671;
+    }
+
+    .countdown {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #8b2456;
+    }
+
+    .message {
+      text-align: left;
+      background: rgba(255,255,255,0.74);
+      border: 2px dashed #ffc6dd;
+      border-radius: 20px;
+      padding: 22px;
+      line-height: 1.9;
+      font-size: 1.06rem;
+      color: #742047;
+      white-space: pre-line;
+      min-height: 260px;
+    }
+
+    .typing-text::after {
+      content: "|";
+      animation: blink 0.8s infinite;
+      margin-left: 2px;
+      color: #c12671;
+    }
+
+    .typing-done::after {
+      content: "";
+      animation: none;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .footer-love {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      color: #d63384;
+    }
+
+    .bouquet-image {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .bouquet-image img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 20px;
+      border: 3px solid #ffbfd7;
+      box-shadow: 0 8px 20px rgba(214, 51, 132, 0.14);
+    }
+
+    .mini-note {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #a22d61;
+    }
+
+    @media (max-width: 1300px) {
+      .page {
+        gap: 20px;
+      }
+
+      .side-video {
+        width: 270px;
+      }
+
+      .side-video video {
+        height: 620px;
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .page {
+        flex-direction: column;
+      }
+
+      .side-video {
+        width: 320px;
+      }
+
+      .side-video video {
+        height: 560px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .center-box {
+        padding: 24px 18px 20px;
+      }
+
+      .message {
+        font-size: 0.98rem;
+        line-height: 1.8;
+      }
+
+      .side-video {
+        width: 92%;
+      }
+
+      .side-video video {
+        height: 420px;
+      }
+
+      .bouquet-image img {
+        max-width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-deco" id="backgroundDeco"></div>
+
+  <div class="page">
+    <div class="side-video">
+      <video autoplay muted loop playsinline controls>
+        <source src="video-links.mp4" type="video/mp4">
+        Dein Browser unterstützt dieses Video nicht.
+      </video>
+    </div>
+
+    <div class="center-box">
+      <div class="top-deco">❤️ 🌷 💕 🌸 💖 🌷 ❤️ 🌹 💞 🌷</div>
+
+      <h1>Alles Gute zum Jahrestag, szívem ❤️</h1>
+      <div class="subtitle">Für uns, für unsere Liebe und für ganz viele weitere schöne Momente zusammen 🌷</div>
+
+      <div class="countdown-box">
+        <div class="countdown-title">Countdown bis 16.04. ❤️</div>
+        <div class="countdown" id="countdown">Wird geladen...</div>
+      </div>
+
+      <div class="message typing-text" id="message"></div>
+
+      <div class="footer-love">❤️🌷 Ich liebe dich 🌷❤️</div>
+
+      <div class="bouquet-image">
+        <img src="blumenstrauss.jpg" alt="Blumenstrauß für dich">
+      </div>
+      <div class="mini-note">für mein Herz 💕</div>
+    </div>
+
+    <div class="side-video">
+      <video autoplay muted loop playsinline controls>
+        <source src="video-rechts.mp4" type="video/mp4">
+        Dein Browser unterstützt dieses Video nicht.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    const fullText = `Hey szívem ❤,
+
+ich kann es echt immer noch nicht glauben, dass wir jetzt schon 2 Jahre zusammen sind, irgendwie ist das voll schnell vergangen, aber wir haben trotzdem voll viel erlebt. Es fühlt sich so an, als das alles erst gestern gewesen, aber gleichzeitig bist du schon das größte Teil von meinem Leben geworden. Die Zeit mit dir vergeht einfach viel zu schnell, aber jeder einzelne Moment mit dir ist einfach besonders.
+
+Ich vermisse dich so sehr bubu vor allem deine Art, wie du mich immer zum Lachen bringst. Egal wie es mir geht, du schaffst es immer, dass ich wieder glücklich/wach bin. Und ich sag dir wirklich von Herzen: du bist so wunderschön, wunderschlau und atemberaubend. Dein Lächeln ist einfach das Schönste überhaupt und deine Augen WOWWWWW ✨ich könnte mich jedes Mal komplett darin verlieren mein Herz.
+
+Ich weiß, ich bin manchmal nervig oder „anstrengend“ angyalam, und ich zeige dir immer alles aber das ist nur, weil du mir so extrem wichtig bist. Ich will einfach nur das Beste für dich, das du so viel lernst und erfährst wie es nur geht. Denn wie es meine Oma sagt, wissen kann man nicht klauen, also lerne und erfahre so viel wie du nur kannst. Szeretlek, wirklich von ganzem Herzennnn ❤️❤️❤️❤️.
+
+Du hast so einen besonderen Platz in meinem Herzen, Éper. Bzw. den besondersten, Ich will alles mit dir teilen, jede Erinnerung, jeden Moment, einfach alles. Du bist mein Leben geworden und ich kann mir das ohne dich gar nicht mehr vorstellen.
+
+Unsere gemeinsamen Momente sind für mich das Schönste überhaupt. Egal ob wir einfach reden, lachen, lernen oder komplett dumme Sachen machen, es fühlt sich immer richtig an. Und jedes Mal wenn ich dich umarme, dich küsse oder wir kuscheln, ist das einfach so ein unbeschreiblich schönes Gefühl.
+
+Ich hab manchmal echt Angst, dich zu verlieren, weil du für mich wirklich mein ein und alles bist, szívem. Ich will einfach noch so viele Jahre mit dir erleben.
+
+Und es tut mir wirklich leid, dass ich gerade krank bin und wir unseren Jahrestag nicht so feiern können, wie wir wollen, natürlich bin ich traurig, aber dafür machen wir ihn einfach später noch viel schöner, versprochen. Wir holen das richtig nach.
+
+Und ich hab auch daran gedacht, wie viel Spaß wir am Valentinstag hatten mit den ganzen Spielen, das war echt so lustig. Wir können das gerne wieder machen, wenn du willst, einfach wieder zusammen games spielen mit den neuen Controller so duo, und lachen wie damals. Das hat mir echt so gefallen.
+
+Danke für alles, was du für mich machst, mein Herz. Wirklich für alles. Für deine Liebe, deine Zeit, deine nerven,deine Geduld,einfach dafür, dass es dich gibt. Ich bin so froh, dich zu haben.
+
+Ich freu mich schon so sehr, dich wiederzusehen, dich fest zu umarmen, dir einen Kuss zu geben und einfach wieder bei dir zu sein, bubu.
+
+Danke für diese 2 Jahre und ich hoffe, es werden noch ganz viele mehr. Szeretlek 💕
+
+Nagyon szeretlek és hianyzol,
+Nobbie ❤️‍🔥`;
+
+    const messageEl = document.getElementById("message");
+    let index = 0;
+
+    function typeText() {
+      if (index < fullText.length) {
+        messageEl.textContent += fullText.charAt(index);
+        index++;
+        setTimeout(typeText, 18);
+      } else {
+        messageEl.classList.remove("typing-text");
+        messageEl.classList.add("typing-done");
+      }
+    }
+
+    typeText();
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 3, 16, 0, 0, 0);
+
+      if (now > target) {
+        target = new Date(now.getFullYear() + 1, 3, 16, 0, 0, 0);
+      }
+
+      const diff = target - now;
+      const countdownEl = document.getElementById("countdown");
+
+      if (diff <= 0) {
+        countdownEl.textContent = "Heute ist unser Jahrestag ❤️";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdownEl.textContent = `${days} Tage, ${hours} Std, ${minutes} Min, ${seconds} Sek`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const deco = document.getElementById("backgroundDeco");
+    const icons = ["❤️", "💕", "💖", "💗", "💞", "🌷", "🌸", "🌹", "🌺", "💐"];
+
+    for (let i = 0; i < 36; i++) {
+      const el = document.createElement("div");
+      el.className = "floating";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.fontSize = (20 + Math.random() * 24) + "px";
+      el.style.animationDuration = (9 + Math.random() * 8) + "s";
+      el.style.animationDelay = (Math.random() * 8) + "s";
+      deco.appendChild(el);
+    }
+  </script>
+</body>
+</html>
